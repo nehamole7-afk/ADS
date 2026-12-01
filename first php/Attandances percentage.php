@@ -32,3 +32,30 @@ Name:<input name ="name">
 Percentage:<input name ="percentage">
 <button type="submit">Send</button>
 </form>
+<?php
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+$name = $_POST['name'] ?? "";
+$attper = (int)($_POST['percentage'] ?? 0);
+echo "Name: " . $name;
+if ($attper >= 91) {
+echo "<br>" . $attper . " = Attendance mark 8 Marks";
+}
+elseif ($attper >= 86 && $attper < 91) {
+echo "<br>" . $attper . " = Attendance mark 7 Marks";
+}
+elseif ($attper >= 83 && $attper < 86) {
+echo "<br>" . $attper . " = Attendance mark 5 Marks";
+}
+elseif ($attper >= 79 && $attper < 86) {
+echo "<br>" . $attper . " = Attendance mark 3 Marks";
+}
+elseif ($attper >= 75 && $attper < 79) {
+echo "<br>" . $attper . " = Attendance mark 1 Marks";
+}
+else {
+echo "<br>" . $attper . " = Not eligible";
+}
+}
+?>
+</body
+</html>
