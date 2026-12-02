@@ -42,34 +42,41 @@ if(isset($_POST["register"]))
     $age = $_POST["age"];
     $address = $_POST["address"];
     $phone = $_POST["phone"];
-
+   $error = "";
     if(empty($name) || empty($email) || empty($password) || empty($confirm) || empty($age) || empty($address) || empty($phone))
     {
-        echo "All fields are required<br>";
+    $error .="All fields are required<br>";
+	
     }
-    else if(!filter_var($email, FILTER_VALIDATE_EMAIL))
+   if(!filter_var($email, FILTER_VALIDATE_EMAIL))
     {
-        echo "Invalid email address<br>";
+	$error .="Invalid email address<br>";
+
     }
-    else if(strlen($password) < 6)
+    if(strlen($password) < 6)
     {
-        echo "Password must contain at least 6 characters<br>";
+        $error .="Password must contain at least 6 characters<br>";
+
     }
-    else if($password != $confirm)
+   if($password != $confirm)
     {
-        echo "Passwords do not match<br>";
+       $error .="Passwords do not match<br>";
+
     }
-    else if(!preg_match("/^[0-9]{10}$/", $phone))
+    if(!preg_match("/^[0-9]{10}$/", $phone))
     {
-        echo "Enter a valid 10-digit phone number<br>";
+        $error .="Enter a valid 10-digit phone number<br>";
+
     }
-    else if(!preg_match("/^[a-zA-Z]+$/", $name))
+   if(!preg_match("/^[a-zA-Z]+$/", $name))
     {
-        echo "Enter valid user name<br>";
+        $error .="Enter valid user name<br>";
+
     }
-    else
-    {
-        echo "Successfully registered";
+    if($error == "") {
+        echo "success";
+    } else {
+        echo $error;
     }
 }
 ?>
